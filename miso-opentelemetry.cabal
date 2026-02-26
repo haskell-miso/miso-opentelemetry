@@ -1,0 +1,100 @@
+cabal-version: 3.0
+name: miso-opentelemetry
+version: 0.1.0.0
+synopsis: Instrument Miso apps with OpenTelemetry
+homepage: https://github.com/haskell-miso/miso-opentelemetry
+license: Apache-2.0
+author: ners
+maintainer: ners@gmx.ch
+bug-reports: https://github.com/haskell-miso/miso-opentelemetry/issues
+category: System
+build-type: Simple
+extra-source-files:
+  README.md
+
+source-repository head
+  type: git
+  location: https://github.com/haskell-miso/miso-opentelemetry
+
+common common
+  default-language: GHC2021
+  ghc-options:
+    -Weverything
+    -Wno-unsafe
+    -Wno-all-missed-specialisations
+    -Wno-missing-export-lists
+    -Wno-missing-import-lists
+    -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures
+    -Wno-missing-role-annotations
+    -Wno-missing-safe-haskell-mode
+    -Wno-name-shadowing
+
+  default-extensions:
+    ApplicativeDo
+    BlockArguments
+    DataKinds
+    DefaultSignatures
+    DeriveAnyClass
+    DeriveGeneric
+    DerivingStrategies
+    DerivingVia
+    ExplicitNamespaces
+    LambdaCase
+    NoImplicitPrelude
+    OverloadedLabels
+    OverloadedRecordDot
+    OverloadedStrings
+    QuasiQuotes
+    RecordWildCards
+    RecursiveDo
+    TemplateHaskell
+    TypeFamilies
+    ViewPatterns
+
+library
+  import: common
+  hs-source-dirs: src
+  build-depends:
+    base,
+    containers,
+    miso,
+
+  exposed-modules:
+    Miso.OpenTelemetry
+    Miso.OpenTelemetry.Fetch
+    Miso.OpenTelemetry.LogRecord
+    Miso.OpenTelemetry.LogRecordExporter
+    Miso.OpenTelemetry.Logger
+    Miso.OpenTelemetry.Resource
+    Miso.OpenTelemetry.ResourceSpans
+    Miso.OpenTelemetry.ResourceLogs
+    Miso.OpenTelemetry.Scope
+    Miso.OpenTelemetry.ScopeSpans
+    Miso.OpenTelemetry.ScopeLogs
+    Miso.OpenTelemetry.Severity
+    Miso.OpenTelemetry.Span
+    Miso.OpenTelemetry.SpanContext
+    Miso.OpenTelemetry.SpanExporter
+    Miso.OpenTelemetry.SpanId
+    Miso.OpenTelemetry.SpanKind
+    Miso.OpenTelemetry.Timestamp
+    Miso.OpenTelemetry.TraceFlags
+    Miso.OpenTelemetry.TraceId
+    Miso.OpenTelemetry.Tracer
+    Miso.OpenTelemetry.TraceParent
+
+  other-modules:
+    Miso.JSON.Proto
+
+executable example
+  import: common
+  hs-source-dirs: example
+  main-is: Main.hs
+  build-depends:
+    base,
+    containers,
+    generic-lens,
+    lens,
+    miso,
+    miso-opentelemetry,
