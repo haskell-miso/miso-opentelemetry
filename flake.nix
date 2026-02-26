@@ -42,6 +42,7 @@
       in
       {
         packages = {
+          nixosConfigurations.vm = import ./vm { inherit lib system; };
           default = wasmPkgs.${pname};
         };
 
@@ -52,6 +53,7 @@
               pkgs.haskellPackages.cabal-install
               pkgs.haskellPackages.fourmolu
               pkgs.haskell.packages.ghc9122.haskell-language-server
+              pkgs.nixos-shell
             ];
           };
           wasm = wasmPkgs.shellFor {
